@@ -8,6 +8,7 @@ Point a phone at either side of the menu and 3D drinks and snacks stand up on th
 
 - **Camera:** open the site in Safari or Chrome, tap **Use my camera** and point it at the menu.
 - **No menu handy:** the page opens on two photos of it. Drag to look around, pinch to zoom, tap a drink to knock it.
+- **Share:** shows a QR code that opens the site on someone else's phone. The code holds the GitHub Pages address, so remake it in `index.html` if the site moves.
 - **Your own picture:** **My photo or video** finds the menu in a file from your phone.
 
 Camera pictures are processed on the device and never sent anywhere.

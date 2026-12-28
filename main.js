@@ -116,7 +116,7 @@ const pan = (x, y) => { const c = Math.cos(orbit.az), s = Math.sin(orbit.az); or
 const lift = e => { touch.delete(e.pointerId); pinch = 0; if (e.type === 'pointerup' && moved < 8 && !touch.size) { const n = scene.tap(e.clientX / W * 2 - 1, 1 - e.clientY / H * 2); if (n) toast(n); } };
 view.addEventListener('pointerup', lift); view.addEventListener('pointercancel', lift); view.addEventListener('contextmenu', e => e.preventDefault());
 view.addEventListener('wheel', e => { e.preventDefault(); if (mode === 'photo') { fly = null; orbit.free = 1; orbit.dist = clamp(orbit.dist * Math.exp(e.deltaY * .0012), 4.5, 30); } }, { passive: false });
-addEventListener('keydown', e => { const k = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, -.08], ArrowDown: [0, .08] }[e.key]; if (k && mode === 'photo') { orbit.free = 1; fly = null; orbit.az += k[0]; orbit.tilt = clamp(orbit.tilt + k[1], 0, 1.22); e.preventDefault(); } });
+addEventListener('keydown', e => { if ($('qr').open) return; const k = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, -.08], ArrowDown: [0, .08] }[e.key]; if (k && mode === 'photo') { orbit.free = 1; fly = null; orbit.az += k[0]; orbit.tilt = clamp(orbit.tilt + k[1], 0, 1.22); e.preventDefault(); } });
 
 // ---------- words and buttons ----------
 function say(t, bad) { $('say').textContent = t; $('say').hidden = !t; $('say').classList.toggle('bad', !!bad); }
@@ -125,6 +125,7 @@ function ui(m) { document.body.dataset.mode = m; $('aim').hidden = m !== 'live';
 function mark(side) { $('sideA').setAttribute('aria-pressed', side === 0 && mode === 'photo'); $('sideB').setAttribute('aria-pressed', side === 1 && mode === 'photo'); }
 const pics = [null, null]; async function demo(i) { pics[i] = pics[i] || await load(i ? PHOTO_B : PHOTO_A); await showPhoto(pics[i]); }
 $('cam').onclick = startCamera; $('stop').onclick = () => stopCamera(true); $('sideA').onclick = () => demo(0); $('sideB').onclick = () => demo(1);
+$('share').onclick = () => $('qr').showModal(); $('qrx').onclick = () => $('qr').close(); $('qr').onclick = e => { if (e.target === $('qr')) $('qr').close(); };      // a tap outside closes it too
 $('file').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return; const url = URL.createObjectURL(f);
   if (f.type.startsWith('video')) { stopCamera(false); liveUrl = url; video.srcObject = null; video.src = url; video.loop = true; await goLive(); return; }
